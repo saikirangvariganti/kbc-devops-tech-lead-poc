@@ -1,0 +1,29 @@
+pipelines:
+  environments:
+    - dev
+    - staging
+    - uat
+    - production
+  security_gates:
+    - sast
+    - dast
+    - container_scan
+    - dependency_check
+    - secrets_scan
+  quality_gates:
+    - unit_tests
+    - integration_tests
+    - code_coverage
+    - linting
+  deployment_strategies:
+    - rolling
+    - blue_green
+    - canary
+  approval_required:
+    staging: false
+    uat: true
+    production: true
+  rollback:
+    enabled: true
+    auto_rollback_on_failure: true
+    max_rollback_versions: 3

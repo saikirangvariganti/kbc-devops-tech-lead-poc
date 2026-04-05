@@ -1,0 +1,35 @@
+platform:
+  type: openshift
+  version: "4.14"
+  clusters:
+    - name: dev-cluster
+      environment: dev
+      nodes: 3
+      ocpv_enabled: true
+    - name: staging-cluster
+      environment: staging
+      nodes: 5
+      ocpv_enabled: true
+    - name: prod-cluster
+      environment: production
+      nodes: 8
+      ocpv_enabled: true
+  ansible:
+    tower_url: "https://tower.kbc-internal.com"
+    inventory_sources:
+      - openshift_nodes
+      - vm_infrastructure
+      - network_devices
+    playbook_categories:
+      - provisioning
+      - configuration
+      - security_hardening
+      - patching
+      - monitoring_setup
+  compliance:
+    standards:
+      - cis_benchmark
+      - soc2
+      - iso27001
+    scan_frequency_hours: 24
+    auto_remediate: true

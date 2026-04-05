@@ -1,0 +1,25 @@
+team:
+  name: "KBC DevOps Engineering"
+  max_size: 10
+  roles:
+    - senior_devops_engineer
+    - devops_engineer
+    - junior_devops_engineer
+    - platform_engineer
+    - sre_engineer
+  skill_domains:
+    - openshift
+    - ansible
+    - python
+    - cicd
+    - linux
+    - networking
+    - monitoring
+    - security
+  mentoring:
+    session_duration_minutes: 60
+    max_sessions_per_week: 3
+    review_cycle_weeks: 4
+  capacity:
+    sprint_days: 10
+    buffer_pct: 20
